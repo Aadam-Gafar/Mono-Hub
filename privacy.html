@@ -1,101 +1,108 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Privacy policy for Mono, distraction-free software">
-  <meta property="og:title" content="Mono Privacy Policy">
-  <meta property="og:description" content="Privacy policy for Mono, distraction-free software">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy policy | Mono</title>
+  <meta name="description" content="Privacy policy for Mono">
+  <meta name="theme-color" content="#efefef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Mono privacy policy">
+  <meta property="og:description" content="Privacy policy for Mono">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://monoapp.uk/privacy.html">
-  <title>Privacy Policy | Mono</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
   <link rel="icon" type="image/png" href="art/icon.png">
+  <link rel="apple-touch-icon" href="art/icon.png">
+  <link rel="preload" href="fonts/Barlow-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-  <header class="site-header" aria-label="Site header">
-    <nav class="navbar" aria-label="Primary">
-      <a class="brand" href="index.html" aria-label="Mono home">
-        <img src="art/logo_dark_text.png" alt="Mono" width="104" height="30">
-      </a>
-      <ul class="nav-links">
-        <li><a href="index.html#desktop" aria-label="Mono for Desktop" title="Mono for Desktop"><span class="nav-icon nav-icon-desktop"></span></a></li>
-        <li><a href="index.html#youtube" aria-label="Mono for YouTube" title="Mono for YouTube"><span class="nav-icon nav-icon-youtube"></span></a></li>
-      </ul>
+  <header class="masthead wrap">
+    <a class="brand" href="index.html" aria-label="Mono home">
+      <picture>
+        <source srcset="art/logo_white_text.png" media="(prefers-color-scheme: dark)">
+        <img src="art/logo_dark_text.png" alt="Mono" width="949" height="346">
+      </picture>
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a class="masthead__link" href="index.html" aria-label="Mono for Desktop" title="Mono for Desktop"><span class="icon icon--computer"></span></a>
+      <a class="masthead__link" href="youtube.html" aria-label="Mono for YouTube" title="Mono for YouTube"><span class="icon icon--puzzle"></span></a>
     </nav>
   </header>
 
-  <main>
-    <article class="policy-page" aria-labelledby="privacy-title">
-      <h1 id="privacy-title">Privacy Policy for Mono</h1>
-      <p class="policy-updated">Last Updated: June 15, 2026</p>
-
-      <section class="policy-section">
-        <p>
-          I built Mono because I wanted a better way to organise my own video collection without compromising my
-          privacy. Mono works with your data to do its job, but it never tracks you, profiles you, or sends anything off
-          your machine.
-        </p>
+  <main class="wrap">
+    <article class="prose" aria-labelledby="privacy-title">
+      <h1 id="privacy-title">Privacy policy</h1>
+      <section class="clause">
+        <p class="t-meta">Last updated June 15, 2026.</p>
+        <div class="stack">
+          <p>
+            I built Mono because I wanted a better way to organise my own video collection without compromising my
+            privacy. Mono works with your data to do its job, but it never tracks you, profiles you, or sends anything off
+            your machine.
+          </p>
+        </div>
       </section>
-
-      <section class="policy-section">
-        <h2>1. No Data Leaves Your Machine</h2>
-        <p>
-          Mono is a local-only application. No cloud, no backend server, and no "phone home" feature. Your sources,
-          library, your watch history, and your tags live exclusively on your computer in a private SQLite database.
-        </p>
+      <section class="clause">
+        <h2>1. No data leaves your machine</h2>
+        <div class="stack">
+          <p>
+            Mono is a local-only application. No cloud, no backend server, and no "phone home" feature. Your sources,
+            library, your watch history, and your tags live exclusively on your computer in a private SQLite database.
+          </p>
+        </div>
       </section>
-
-      <section class="policy-section">
-        <h2>2. Access to Your Files</h2>
-        <p>
-          For you to organise and watch your videos, Mono needs permission to read the folders you explicitly import.
-        </p>
-        <ul class="policy-list">
-          <li><strong>What it can access:</strong> The specific folders and video files you choose to add to the
-            library.</li>
-          <li><strong>What it can't access:</strong> The rest of your hard drive.</li>
-        </ul>
+      <section class="clause">
+        <h2>2. Access to your files</h2>
+        <div class="stack">
+          <p>
+            For you to organise and watch your videos, Mono needs permission to read the folders you explicitly import.
+          </p>
+          <ul>
+            <li><strong>What it can access:</strong> The specific folders and video files you choose to add to the
+              library.</li>
+            <li><strong>What it can't access:</strong> The rest of your hard drive.</li>
+          </ul>
+        </div>
       </section>
-
-      <section class="policy-section">
-        <h2>3. Metadata and Storage</h2>
-        <p>
-          Any information you add to the app (e.g. playlists, history, and so on) is stored in a
-          private SQLite database file located on your computer. You have full control over this file; if you delete the
-          app or the database file, all that metadata is permanently erased from your machine.
-        </p>
+      <section class="clause">
+        <h2>3. Metadata and storage</h2>
+        <div class="stack">
+          <p>
+            Any information you add to the app (e.g. playlists, history, and so on) is stored in a
+            private SQLite database file located on your computer. You have full control over this file; if you delete the
+            app or the database file, all that metadata is permanently erased from your machine.
+          </p>
+        </div>
       </section>
-
-      <section class="policy-section">
-        <h2>4. Third-Party Services</h2>
-        <p>
-          I do not use tracking pixels, analytics software, or third-party advertising services (not even a cookie).
-        </p>
+      <section class="clause">
+        <h2>4. Third-party services</h2>
+        <div class="stack">
+          <p>
+            I do not use tracking pixels, analytics software, or third-party advertising services (not even a cookie).
+          </p>
+        </div>
       </section>
-
-      <section class="policy-section">
+      <section class="clause">
         <h2>5. Updates</h2>
-        <p>
-          Because I don't collect your email address or personal contact information, I can't contact you directly
-          regarding updates. Please check monoapp.uk periodically for the latest version of the application.
-        </p>
+        <div class="stack">
+          <p>
+            Because I don't collect your email address or personal contact information, I can't contact you directly
+            regarding updates. Please check monoapp.uk periodically for the latest version of the application.
+          </p>
+        </div>
       </section>
     </article>
   </main>
 
-  <footer class="site-footer">
-    <p>Mono, distraction-free software | 2026 &copy; Aadam Gafar</p>
-    <nav class="footer-links" aria-label="Footer links">
-      <a href="privacy.html" aria-current="page">Privacy Policy</a>
-      <span aria-hidden="true">|</span>
-      <a href="terms.html">Terms of Service</a>
-      <span aria-hidden="true">|</span>
+  <footer class="footer wrap">
+    <p>&copy; 2026 Aadam Gafar</p>
+    <nav aria-label="Legal and contact">
+      <a href="privacy.html" aria-current="page">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
       <a href="mailto:contact@monoapp.uk">Contact</a>
     </nav>
   </footer>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g>
+    <g transform="translate(14 13)">
+      <path d="M0 0L0 3.26925" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" transform="translate(4.999 5.481)" />
+      <path d="M0 0L2 0" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" transform="translate(4 4)" />
+      <path d="M4.16667 1.9872C4.16667 2.44741 3.79358 2.82053 3.33333 2.82053C3.33333 2.82053 0.833333 2.82053 0.833333 2.82053C0.373096 2.82053 0 2.44741 0 1.9872C0 1.9872 0 0.833333 0 0.833333C0 0.373096 0.373096 0 0.833333 0C0.833333 0 3.33333 0 3.33333 0C3.79358 0 4.16667 0.373096 4.16667 0.833333C4.16667 0.833333 4.16667 1.9872 4.16667 1.9872Z" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" transform="translate(2.917 2.66)" />
+      <path d="M0 1.41026L0 0" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" transform="translate(6.388 1.25)" />
+      <path d="M0 1.41026L0 0" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" transform="translate(3.61 1.25)" />
+    </g>
+    <path d="M6.77805 0C6.92127 0 7.05977 0.05124 7.16852 0.14445C7.16852 0.14445 10.3315 2.85555 10.3315 2.85555C10.4402 2.94876 10.5787 3 10.722 3C10.722 3 19.4 3 19.4 3C19.7314 3 20 3.26863 20 3.6C20 3.6 20 6.4 20 6.4C20 6.7314 19.7314 7 19.4 7C19.4 7 0.6 7 0.6 7C0.26863 7 0 6.7314 0 6.4C0 6.4 0 0.6 0 0.6C0 0.26863 0.26863 0 0.6 0C0.6 0 6.77805 0 6.77805 0Z" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 4)" />
+    <path d="M0 0L0 2.5" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" transform="translate(22 10)" />
+    <path d="M0 0C0 0 0 9.4 0 9.4C0 9.7314 0.317472 10 0.709091 10C0.709091 10 13 10 13 10" fill="none" stroke-width="1.5" stroke="#000000" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 10)" />
+  </g>
+</svg>

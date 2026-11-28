@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mono for YouTube</title>
+  <meta name="description" content="A browser extension that removes recommendations, clutter and attention traps from YouTube, and keeps the player, search, description and comments.">
+  <meta name="theme-color" content="#efefef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111315" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Mono for YouTube">
+  <meta property="og:description" content="YouTube, stripped back.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://monoapp.uk/youtube.html">
+  <meta property="og:image" content="https://monoapp.uk/art/screenshots/mfy_1.png">
+  <link rel="icon" type="image/png" href="art/icon.png">
+  <link rel="apple-touch-icon" href="art/icon.png">
+  <link rel="preload" href="fonts/Barlow-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="fonts/Barlow-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <header class="masthead wrap">
+    <a class="brand" href="index.html" aria-label="Mono home">
+      <picture>
+        <source srcset="art/logo_white_text.png" media="(prefers-color-scheme: dark)">
+        <img src="art/logo_dark_text.png" alt="Mono" width="949" height="346">
+      </picture>
+    </a>
+    <nav class="masthead__nav" aria-label="Primary">
+      <a class="masthead__link" href="index.html" aria-label="Mono for Desktop" title="Mono for Desktop"><span class="icon icon--computer"></span></a>
+      <a class="masthead__link" href="youtube.html" aria-label="Mono for YouTube" title="Mono for YouTube" aria-current="page"><span class="icon icon--puzzle"></span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero wrap stack" aria-labelledby="hero-title">
+      <h1 id="hero-title">YouTube, stripped back</h1>
+      <p class="t-intro">The browser extension removes recommendations, clutter and attention traps, and keeps the player, search, description and comments.</p>
+      <div class="actions">
+        <a class="control" data-fill href="https://chromewebstore.google.com/detail/focus-for-youtube/nppiofogichmlkadpbpkpojpidedifeh" target="_blank" rel="noreferrer" aria-label="Download for Chrome"><span class="icon icon--chrome" aria-hidden="true"></span>Download</a>
+        <a class="control" data-fill href="https://addons.mozilla.org/en-US/firefox/addon/mono-extension/" target="_blank" rel="noreferrer" aria-label="Download for Firefox"><span class="icon icon--firefox" aria-hidden="true"></span>Download</a>
+        <a class="control" href="https://github.com/Aadam-Gafar/Mono-for-YouTube" target="_blank" rel="noreferrer"><span class="icon icon--github" aria-hidden="true"></span>View source</a>
+      </div>
+    </section>
+
+    <section class="feature wrap" aria-label="Mono for YouTube in use">
+      <ul class="grid" role="list">
+        <li class="card" style="--tint: #423433">
+          <div class="card__thumb"><img class="card__image" src="art/screenshots/mfy_1.png" alt="A YouTube watch page with recommendations removed, just the player and its details" width="2256" height="1504"></div>
+        </li>
+        <li class="card" style="--tint: #262322">
+          <div class="card__thumb"><img class="card__image" src="art/screenshots/mfy_2.png" alt="A decluttered YouTube search results page" width="2256" height="1504"></div>
+        </li>
+        <li class="card" style="--tint: #161515">
+          <div class="card__thumb"><img class="card__image" src="art/screenshots/mfy_3.png" alt="YouTube comments with nothing around them" width="2256" height="1504"></div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>&copy; 2026 Aadam Gafar</p>
+    <nav aria-label="Legal and contact">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of service</a>
+      <a href="mailto:contact@monoapp.uk">Contact</a>
+    </nav>
+  </footer>
+</body>
+
+</html>
