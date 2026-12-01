@@ -200,9 +200,9 @@ button {
 .icon--chrome { --icon-src: url("art/chrome.svg"); }
 .icon--computer { --icon-src: url("art/computer.svg"); }
 .icon--firefox { --icon-src: url("art/firefox.svg"); }
-.icon--folder { --icon-src: url("art/folder.svg"); }
-.icon--folder_external { --icon-src: url("art/folder_external.svg"); }
-.icon--folder_network { --icon-src: url("art/folder_network.svg"); }
+.icon--folder { --icon-src: url("art/icons/folder.svg"); }
+.icon--folder_external { --icon-src: url("art/icons/folder_external.svg"); }
+.icon--folder_network { --icon-src: url("art/icons/folder_network.svg"); }
 .icon--github { --icon-src: url("art/github.svg"); }
 .icon--microsoft { --icon-src: url("art/microsoft.svg"); }
 .icon--puzzle { --icon-src: url("art/puzzle.svg"); }
