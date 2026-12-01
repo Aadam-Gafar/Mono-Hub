@@ -334,9 +334,8 @@ p {
   outline-color: oklch(from var(--surface) var(--tint-lightness) c h);
 }
 
-/* Card: a picture, with a title over it if it has one. Hovered, it brightens and is
-   ringed in its own colour (--tint, the average of its picture). A folder is 16:9; a
-   screenshot keeps its own shape and is never cropped.
+/* Card: a 16:9 picture, with a title over it if it has one. Hovered, it brightens and is
+   ringed in its own colour (--tint, the average of its picture).
    --------------------------------------------------------------- */
 .card {
   position: relative;
@@ -353,14 +352,6 @@ p {
   outline: 3px solid transparent;
   outline-offset: 1px;
   transition: outline-color var(--dur-normal) var(--ease);
-}
-
-.card__thumb:has(> .card__image) {
-  aspect-ratio: auto;
-}
-
-.card__image {
-  width: 100%;
 }
 
 .card__thumb::after {
@@ -519,20 +510,18 @@ p {
   max-width: 34em;
 }
 
-/* Shot: a screenshot in a hairline frame.
+/* Shot: a screenshot at its own shape, never cropped. It's only there to be looked at, so
+   unlike a card it doesn't react to the pointer.
    --------------------------------------------------------------- */
 .shot {
-  position: relative;
+  min-width: 0;
   overflow: hidden;
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--wash);
 }
 
 .shot img {
   width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 /* Feature sections
