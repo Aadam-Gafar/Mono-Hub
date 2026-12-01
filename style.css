@@ -308,9 +308,30 @@ p {
   color: var(--ink-1);
 }
 
+/* A filled control is red when it's the one thing to do, or a raised pill for a second thing
+   beside it. Hovered or focused, either is ringed in its own colour at a card ring's lightness.
+   The red is already as vivid as a screen shows, so unlike a card's tint its chroma isn't
+   doubled. */
+.control:is([data-fill], [data-raised]) {
+  background-color: var(--surface);
+  outline: 3px solid transparent;
+  outline-offset: 1px;
+  transition: outline-color var(--dur-normal) var(--ease);
+}
+
 .control[data-fill] {
-  background-color: var(--accent);
+  --surface: var(--accent);
   color: var(--canvas);
+}
+
+.control[data-raised] {
+  --surface: var(--raised);
+  color: var(--ink-1);
+}
+
+.control:is([data-fill], [data-raised]):is(:hover, :focus-visible) {
+  outline-color: var(--surface);
+  outline-color: oklch(from var(--surface) var(--tint-lightness) c h);
 }
 
 /* Card: a picture, with a title over it if it has one. Hovered, it brightens and is
