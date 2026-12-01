@@ -561,22 +561,14 @@ p {
   transition-delay: calc(var(--i, 0) * 60ms);
 }
 
+/* The page's last word: a heading and a button, with a section's worth of room either side. */
 .closing {
   display: grid;
   justify-items: center;
-  gap: var(--space-4);
+  gap: var(--space-8);
   margin-top: var(--section);
+  padding-block: var(--section);
   text-align: center;
-}
-
-.closing img {
-  width: clamp(72px, 8vw, 96px);
-}
-
-/* The heading's line box leaves room above its capitals, and its descenders hang below it, so
-   an even gap reads as wide above and tight below. This evens out the space either side. */
-.closing h2 {
-  margin-bottom: 0.2em;
 }
 
 /* Footer
