@@ -660,6 +660,20 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* The hero: heading, intro and buttons all centred. */
+  .hero {
+    text-align: center;
+  }
+
+  .hero h1,
+  .hero .t-intro {
+    margin-inline: auto;
+  }
+
+  .hero .actions {
+    justify-content: center;
+  }
+
   /* Copyright on its own line, the links in a row beneath it, both centred. */
   .footer {
     flex-direction: column;
