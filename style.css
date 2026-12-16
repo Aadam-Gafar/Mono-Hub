@@ -497,7 +497,6 @@ p {
    unlike a card it doesn't react to the pointer.
    --------------------------------------------------------------- */
 .shot {
-  position: relative;
   min-width: 0;
   overflow: hidden;
   border: 1px solid var(--line);
