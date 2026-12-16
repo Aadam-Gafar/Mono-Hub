@@ -37,7 +37,7 @@
     var active = false;
     var pointer = { x: -1e4, y: -1e4, tx: -1e4, ty: -1e4 };
     var base = [0, 0, 0];
-    var accent = [252, 57, 57];
+    var accent = [252, 98, 98];
 
     function channels(css) {
       return (css.match(/[\d.]+/g) || [0, 0, 0]).slice(0, 3).map(Number);
@@ -172,11 +172,6 @@
       if (document.hidden) return;
       active = false;
       layout();
-    });
-
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function () {
-      readColours();
-      draw();
     });
 
     readColours();

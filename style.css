@@ -20,17 +20,17 @@
 /* Tokens
    --------------------------------------------------------------- */
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
+  color: var(--ink-1);
 
-  /* A shade dimmer than the app's own #efefef, so its screenshots stand off the page. */
-  --canvas: light-dark(#e4e4e4, #111315);
-  --raised: light-dark(#fff, #272c31);
-  --ink-1: light-dark(#212121, #f4f6f8);
-  --ink-2: light-dark(#5e646c, #97a3af);
-  --accent: light-dark(#fc3939, #fc6262);
-  --tint-lightness: 0.62;   /* a hovered card's ring, whatever its picture's colour */
+  --canvas: #111315;
+  --raised: #272c31;
+  --ink-1: #f4f6f8;
+  --ink-2: #97a3af;
+  --accent: #fc6262;
+  --tint-lightness: 0.78;   /* a hovered card's ring, whatever its picture's colour */
 
-  /* Mixed from the text colour wherever they're used, so they follow the theme around them. */
+  /* Mixed from the text colour wherever they're used, so they follow the text around them. */
   --line: color-mix(in oklab, currentColor 14%, transparent);
   --wash: color-mix(in oklab, currentColor 10%, transparent);
   --scrim: rgb(0 0 0 / 0.5);
@@ -77,23 +77,6 @@
   --dur-normal: 0.22s;
   --dur-settle: 0.42s;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --tint-lightness: 0.78;
-  }
-}
-
-/* `color` inherits as a computed value, so a theme scope sets it again. Anything laid over a
-   picture is dark theme. */
-:root,
-.dark {
-  color: var(--ink-1);
-}
-
-.dark {
-  color-scheme: dark;
 }
 
 /* Global
@@ -514,6 +497,7 @@ p {
    unlike a card it doesn't react to the pointer.
    --------------------------------------------------------------- */
 .shot {
+  position: relative;
   min-width: 0;
   overflow: hidden;
   border-radius: var(--radius);
