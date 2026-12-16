@@ -71,7 +71,6 @@
   --round: 999px;
   --control: 44px;
   --icon: 16px;
-  --emblem: 48px;
 
   --dur-fast: 0.12s;
   --dur-normal: 0.22s;
@@ -183,9 +182,6 @@ button {
 .icon--chrome { --icon-src: url("art/chrome.svg"); }
 .icon--computer { --icon-src: url("art/computer.svg"); }
 .icon--firefox { --icon-src: url("art/firefox.svg"); }
-.icon--folder { --icon-src: url("art/icons/folder.svg"); }
-.icon--folder_external { --icon-src: url("art/icons/folder_external.svg"); }
-.icon--folder_network { --icon-src: url("art/icons/folder_network.svg"); }
 .icon--github { --icon-src: url("art/github.svg"); }
 .icon--microsoft { --icon-src: url("art/microsoft.svg"); }
 .icon--puzzle { --icon-src: url("art/puzzle.svg"); }
@@ -292,9 +288,7 @@ p {
 }
 
 /* A filled control is red when it's the one thing to do, or a raised pill for a second thing
-   beside it. Hovered or focused, either is ringed in its own colour at a card ring's lightness.
-   The red is already as vivid as a screen shows, so unlike a card's tint its chroma isn't
-   doubled. */
+   beside it. Hovered or focused, either is ringed in its own colour at a card ring's lightness. */
 .control:is([data-fill], [data-raised]) {
   background-color: var(--surface);
   outline: 3px solid transparent;
@@ -317,21 +311,23 @@ p {
   outline-color: oklch(from var(--surface) var(--tint-lightness) c h);
 }
 
-/* Card: a 16:9 picture, with a title over it if it has one. Hovered, it brightens and is
-   ringed in its own colour (--tint, the average of its picture).
+/* Card: a folder, as the app draws one. At rest it's a sheet of its colour (--tint) with its
+   monogram cut out, and a collage of what's inside showing through. A film strip runs up behind
+   the letters, with the count in one of its frames. Hovered, the sheet lifts off the collage.
    --------------------------------------------------------------- */
 .card {
-  position: relative;
   min-width: 0;
 }
 
 .card__thumb {
+  --low: calc(2 * var(--space-4) + var(--space-6));   /* the title's row, up to the letters */
   position: relative;
   isolation: isolate;
+  container-type: size;   /* the film measures the card in cqw and cqh */
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius);
-  background-color: var(--tint, var(--wash));
+  background: var(--tint);
   outline: 3px solid transparent;
   outline-offset: 1px;
   transition: outline-color var(--dur-normal) var(--ease);
@@ -348,85 +344,20 @@ p {
   transition: opacity var(--dur-normal) var(--ease);
 }
 
-/* Grows with the title; the scrim eases out above it so the top melts into the picture. */
-.card__overlay {
-  --fade: 96px;
-  position: absolute;
-  inset: auto 0 0;
-  z-index: 2;
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-3);
-  padding: 64px var(--space-4) var(--space-4);
-  background: linear-gradient(to top, var(--scrim) calc(100% - var(--fade)), var(--scrim-ease), transparent);
-}
-
-.card__title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  font-size: var(--text-md);
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  text-overflow: ellipsis;
-}
-
-.tag {
-  flex: none;
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--round);
-  background: var(--scrim);
-  font-size: var(--text-sm);
-  line-height: 1.2;
-}
-
-.card:hover .card__thumb {
-  outline-color: var(--ink-2);
-  outline-color: oklch(from var(--tint, var(--ink-2)) var(--tint-lightness) calc(c * 2) h);
-}
-
-.card:hover .card__thumb::after {
-  opacity: 1;
-}
-
-.card:hover .card__title {
-  white-space: normal;
-}
-
-/* A folder or playlist: at rest a field of its contents' average colour, under an emblem in a
-   tone of that colour that always reads (0.4 lighter on a dark field, 0.4 darker on a light one). */
-.card__emblem {
-  --icon: var(--emblem);
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  margin: auto;
-  color: oklch(from var(--tint) calc(l + 0.4 * clamp(-1, (0.55 - l) * 1000, 1)) c h);
-  transition-property: opacity, scale;
-  transition-duration: var(--dur-normal);
-  transition-timing-function: var(--ease);
-}
-
-/* Hovered, it becomes a skewed 2x2 collage of what's inside, settling as it comes. The grid
-   spills past the thumb so the tilt never shows its edges, and its gaps show the card's colour. */
+/* A skewed 2x2 grid that spills past the card, so the tilt never shows its edges. At rest it's
+   clipped a pixel short, or dark pictures would fringe the sheet. */
 .collage {
   position: absolute;
   inset: 0;
-  z-index: 0;
   overflow: hidden;
-  opacity: 0;
-  scale: 1.05;
-  pointer-events: none;
-  transition-property: opacity, scale;
-  transition-duration: var(--dur-settle);
-  transition-timing-function: var(--ease);
+  background: var(--scrim);
+  clip-path: inset(1px round var(--radius));
+  transition: clip-path var(--dur-settle) var(--ease);
 }
 
 .collage__grid {
-  --spill: 0.18;
   position: absolute;
-  inset: calc(var(--spill) * -100%);
+  inset: -18%;
   display: grid;
   grid-template: repeat(2, minmax(0, 1fr)) / repeat(2, minmax(0, 1fr));
   gap: var(--space-3);
@@ -437,17 +368,136 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: calc(var(--radius) * (1 + 2 * var(--spill)) / 2);
+  border-radius: var(--space-2);
+}
+
+/* Sized by height and centred, so a wide name runs off both sides. The sheet overflows the svg
+   to cover the card; the svg's own background darkens what shows through the letters. */
+.monogram {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-4);
+  left: 50%;
+  max-width: none;
+  height: calc(100% - var(--space-4) - var(--low));
+  overflow: visible;
+  background: var(--scrim);
+  fill: var(--tint);
+  translate: -50%;
+  pointer-events: none;
+  transition: opacity var(--dur-settle) var(--ease);
+}
+
+.card__overlay {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding: 64px var(--space-4) var(--space-4);
+  color: #000;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  line-height: var(--space-4);
+  transition: color var(--dur-settle) var(--ease);
+}
+
+/* Grows with the title; the scrim eases out above it so the top melts into the picture. */
+.card__overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(to top, var(--scrim) calc(100% - 96px), var(--scrim-ease), transparent);
+  opacity: 0;
+  transition: opacity var(--dur-settle) var(--ease);
+}
+
+.card__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Film: holes down both sides and a line between frames. ::before is the part around the count.
+   The rest is masked by the letters and a border round them, so it passes behind. Both count
+   their frames from the card's bottom edge (--line), which keeps them in step. */
+.film {
+  --line: var(--space-3);
+  position: relative;
+  flex: none;
+  min-width: 36px;
+  padding-inline: var(--space-2);
+  text-align: center;
+}
+
+.film::before,
+.film__strip {
+  --hole: linear-gradient(transparent 2px, currentColor 0 4px, transparent 0);
+  background:
+    var(--hole) left bottom var(--line) / 3px 6px repeat-y,
+    var(--hole) right bottom var(--line) / 3px 6px repeat-y,
+    linear-gradient(transparent calc(100% - 1px), currentColor 0) center bottom var(--line) / calc(100% - 10px) var(--space-6) repeat-y;
+}
+
+.film::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--space-4));
+  height: var(--low);
+}
+
+.film__behind {
+  position: absolute;
+  inset: auto 0 calc(var(--low) - var(--space-4));
+  width: 100%;
+  height: calc(100cqh - var(--low));
+  transition: opacity var(--dur-settle) var(--ease);
+}
+
+.film__strip {
+  --line: calc(var(--space-3) - var(--low));
+  height: 100%;
+}
+
+/* Lays the sheet over the film exactly where .monogram has it. 72px is the letters' height. */
+.film__letters {
+  fill: #fff;
+  stroke: #000;
+  stroke-width: 6px;
+  stroke-linejoin: round;
+  transform:
+    translate(calc(100% + var(--space-4) - 50cqw), var(--space-4))
+    scale(tan(atan2(100cqh - var(--space-4) - var(--low), 72px)))
+    translateX(calc(var(--wide) / -2));
+}
+
+.card:hover .card__thumb {
+  outline-color: oklch(from var(--tint) var(--tint-lightness) c h);
+}
+
+.card:hover :is(.monogram, .film__behind) {
+  opacity: 0;
 }
 
 .card:hover .collage {
-  opacity: 1;
-  scale: 1;
+  clip-path: inset(0 round var(--radius));
 }
 
-.card:hover .card__emblem {
-  opacity: 0;
-  scale: 0.9;
+.card:hover .card__thumb::after,
+.card:hover .card__overlay::before {
+  opacity: 1;
+}
+
+.card:hover .card__overlay {
+  color: var(--ink-1);
+}
+
+.card:hover .card__title {
+  white-space: normal;
 }
 
 /* Masthead
