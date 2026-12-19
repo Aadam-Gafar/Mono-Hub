@@ -320,7 +320,11 @@ p {
 }
 
 .card__thumb {
+  --edge: calc(var(--space-4) + var(--space-1));      /* how far in the title, count and letters sit */
   --low: calc(2 * var(--space-4) + var(--space-6));   /* the title's row, up to the letters */
+  --room: calc(100cqh - var(--edge) - var(--low));    /* what's left for the letters */
+  --letters-high: min(0.8 * var(--room), (100cqw - 2 * var(--edge)) * 72 / 248);
+  --letters-top: calc(var(--edge) + (var(--room) - var(--letters-high)) / 2);
   position: relative;
   isolation: isolate;
   container-type: size;   /* the film measures the card in cqw and cqh */
@@ -371,15 +375,16 @@ p {
   border-radius: var(--space-2);
 }
 
-/* Sized by height and centred, so a wide name runs off both sides. The sheet overflows the svg
-   to cover the card; the svg's own background darkens what shows through the letters. */
+/* One size on every card, centred, and always whole: the widest four letters, MWNW at 248 by 72,
+   just fit between the edges. The sheet overflows the svg to cover the card; the svg's own
+   background darkens what shows through the letters. */
 .monogram {
   position: absolute;
   z-index: 1;
-  top: var(--space-4);
+  top: var(--letters-top);
   left: 50%;
   max-width: none;
-  height: calc(100% - var(--space-4) - var(--low));
+  height: var(--letters-high);
   overflow: visible;
   background: var(--scrim);
   fill: var(--tint);
@@ -395,7 +400,7 @@ p {
   display: flex;
   align-items: flex-end;
   gap: var(--space-3);
-  padding: 64px var(--space-4) var(--space-4);
+  padding: 64px var(--edge) var(--space-4);
   color: #000;
   font-size: var(--text-sm);
   font-weight: 700;
@@ -436,11 +441,12 @@ p {
 
 .film::before,
 .film__strip {
-  --hole: linear-gradient(transparent 2px, currentColor 0 4px, transparent 0);
+  --mark: color-mix(in oklab, currentColor 30%, transparent);   /* faint, so the count stands out */
+  --hole: linear-gradient(transparent 2px, var(--mark) 0 4px, transparent 0);
   background:
     var(--hole) left bottom var(--line) / 3px 6px repeat-y,
     var(--hole) right bottom var(--line) / 3px 6px repeat-y,
-    linear-gradient(transparent calc(100% - 1px), currentColor 0) center bottom var(--line) / calc(100% - 10px) var(--space-6) repeat-y;
+    linear-gradient(transparent calc(100% - 1px), var(--mark) 0) center bottom var(--line) / calc(100% - 10px) var(--space-6) repeat-y;
 }
 
 .film::before {
@@ -470,8 +476,8 @@ p {
   stroke-width: 6px;
   stroke-linejoin: round;
   transform:
-    translate(calc(100% + var(--space-4) - 50cqw), var(--space-4))
-    scale(tan(atan2(100cqh - var(--space-4) - var(--low), 72px)))
+    translate(calc(100% + var(--edge) - 50cqw), var(--letters-top))
+    scale(tan(atan2(var(--letters-high), 72px)))
     translateX(calc(var(--wide) / -2));
 }
 
